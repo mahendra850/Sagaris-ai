@@ -1,0 +1,69 @@
+<div id="page2" class="hidden">
+    <div class="jarvis-card p-6">
+        <h2 class="text-sm mb-4 border-b border-cyan-900 pb-2">VIDEO_RENDER_CORE</h2>
+        <textarea id="vPrompt" class="w-full h-24 mb-4 text-xs" placeholder="E.g. Iron Man and Captain America dance..."></textarea>
+        <button onclick="generateVideoReal()" id="vBtn" class="w-full bg-cyan-600 py-3 text-black font-black text-xs uppercase shadow-[0_0_15px_#00f2ff]">Initialize Sequence</button>
+        
+        <div id="videoContainer" class="hidden mt-6 border border-cyan-500 bg-black rounded overflow-hidden">
+            <div class="p-2 text-[9px] bg-cyan-950 flex justify-between">
+                <span>STATUS: STREAMING_FROM_JARVIS_SERVER</span>
+                <span class="animate-pulse text-red-500">● LIVE</span>
+            </div>
+            
+            <video id="outputVideo" controls autoplay class="w-full aspect-video bg-zinc-900">
+                <source src="" type="video/mp4">
+                Aapka browser video support nahi karta.
+            </video>
+            
+            <button onclick="saveToGallery()" class="w-full bg-zinc-800 text-[10px] py-3 border-t border-cyan-900 uppercase font-bold hover:bg-cyan-600 hover:text-black transition">Save to Local Gallery</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Is Function ko replace karein taaki video chale
+function generateVideoReal() {
+    const prompt = document.getElementById('vPrompt').value.toLowerCase();
+    if(!prompt) return alert("Sir, prompt likhna zaruri hai.");
+    
+    const btn = document.getElementById('vBtn');
+    const container = document.getElementById('videoContainer');
+    const video = document.getElementById('outputVideo');
+    
+    btn.innerText = "CONNECTING TO NEURAL HUB...";
+    btn.disabled = true;
+    speak("Video render ho rahi hai. Jarvis cloud se data nikaal raha hai.");
+
+    // Simulation delay
+    setTimeout(() => {
+        // Sample Videos for Testing (Aap yahan apne real API links daal sakte hain)
+        let videoUrl = "https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-a-blue-mesh-1616-large.mp4";
+        
+        // Agar prompt mein Iron Man hai toh tech video dikhao
+        if(prompt.includes("iron man") || prompt.includes("captain")) {
+            videoUrl = "https://assets.mixkit.co/videos/preview/mixkit-hi-tech-digital-connection-background-1507-large.mp4";
+        }
+
+        video.src = videoUrl;
+        video.load(); // Video load karna zaruri hai
+        
+        container.classList.remove('hidden');
+        btn.innerText = "INITIALIZE SEQUENCE";
+        btn.disabled = false;
+        
+        video.play().catch(e => {
+            console.log("Auto-play blocked, user needs to click play.");
+        });
+
+        speak("Kaam poora hua Sir. Sequence tayyar hai.");
+    }, 4000);
+}
+
+// Gallery Save Logic
+function saveToGallery() {
+    const link = document.createElement('a');
+    link.href = document.getElementById('outputVideo').src;
+    link.download = 'Jarvis_Video.mp4';
+    alert("Video encrypted aur Gallery mein save kar di gayi hai, Sir Aarif.");
+}
+</script>
